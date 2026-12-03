@@ -11,8 +11,12 @@ suite; the first release was `0.0.88`, in lockstep with it.
 
 ## [Unreleased]
 
-In lockstep with pain001 0.0.92. CI moves to the pain001 0.0.92
-server once it is on PyPI.
+## [0.0.92] - 2026-12-03
+
+Release 0.0.92 in lockstep with the pain001 suite. The vendored
+conformance kit is unchanged: core's `conformance/` is identical between
+0.0.91 and 0.0.92. CI runs against the pain001 0.0.92 server, pinned in
+`ci/server-requirements.in`.
 
 ### Changed
 

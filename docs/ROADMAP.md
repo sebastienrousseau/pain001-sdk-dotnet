@@ -8,11 +8,11 @@ client itself. It is a plan, not a promise; the
 [CHANGELOG](https://github.com/sebastienrousseau/pain001-sdk-dotnet/blob/main/CHANGELOG.md)
 records what shipped.
 
-## 0.0.92 (this release)
+## 0.0.92 (released 2026-12-03)
 
-- In lockstep with pain001 0.0.92; CI tests against that server once
-  core 0.0.92 is on PyPI. The API compatibility check compares with
-  the published 0.0.91 package.
+- In lockstep with pain001 0.0.92; CI tests against that server. The
+  API compatibility check compares with the published 0.0.91 package.
+- CodeQL runs with `github/codeql-action` 4.39.5.
 
 ## 0.0.91 (released 2026-11-25)
 
