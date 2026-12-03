@@ -11,6 +11,13 @@ suite; the first release was `0.0.88`, in lockstep with it.
 
 ## [Unreleased]
 
+In lockstep with pain001 0.0.92. CI moves to the pain001 0.0.92
+server once it is on PyPI.
+
+### Changed
+
+- CI actions: `github/codeql-action` 4.39.5, pinned by commit SHA.
+
 ## [0.0.91] - 2026-11-25
 
 In lockstep with pain001 0.0.91.
