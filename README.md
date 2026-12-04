@@ -62,10 +62,10 @@
 ### As a .NET library
 
 ```xml
-<PackageReference Include="Pain001.Sdk" Version="0.0.92" />
+<PackageReference Include="Pain001.Sdk" Version="0.0.93" />
 ```
 
-Or `dotnet add package Pain001.Sdk --version 0.0.92`. To build against
+Or `dotnet add package Pain001.Sdk --version 0.0.93`. To build against
 a clone instead, reference the project:
 
 ```xml
@@ -76,7 +76,7 @@ The SDK calls a running pain001 server, the Python package `pain001`
 with its `api` extra:
 
 ```sh
-pip install 'pain001[api]==0.0.92'
+pip install 'pain001[api]==0.0.93'
 pain001 serve --host 127.0.0.1 --port 8000
 ```
 
@@ -88,7 +88,7 @@ pain001 serve --host 127.0.0.1 --port 8000
   .NET 8 and .NET 9 reached end of support on 10 November 2026 and are
   not targeted ([policy](docs/POLICIES.md)).
 - No other package: the library depends on the base class library only.
-- A pain001 server reachable over HTTP. CI tests against pain001 0.0.92,
+- A pain001 server reachable over HTTP. CI tests against pain001 0.0.93,
   the latest released core.
 - CI builds and tests on Linux, Windows and macOS.
 
