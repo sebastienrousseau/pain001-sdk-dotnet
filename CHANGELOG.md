@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the first release was `0.0.88`, in lockstep with it.
 
+## [0.0.94] - 2026-12-05
+
+Release 0.0.94 in lockstep with the pain001 suite. Nothing changed in
+this repository since 0.0.93 beyond the version. The vendored
+conformance kit is unchanged: core's `conformance/` is identical between
+0.0.93 and 0.0.94. CI runs against the pain001 0.0.94 server, pinned in
+`ci/server-requirements.in`.
+
 ## [0.0.93] - 2026-12-04
 
 Release 0.0.93 in lockstep with the pain001 suite. The vendored
