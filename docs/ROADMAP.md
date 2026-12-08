@@ -8,6 +8,13 @@ client itself. It is a plan, not a promise; the
 [CHANGELOG](https://github.com/sebastienrousseau/pain001-sdk-dotnet/blob/main/CHANGELOG.md)
 records what shipped.
 
+## 0.0.96 (released 2026-12-08)
+
+- In lockstep with pain001 0.0.96; CI tests against that server. The
+  API compatibility check compares with the published 0.0.95 package,
+  the newest on NuGet.
+- Suite Consistency runs the core's ecosystem check daily.
+
 ## 0.0.95 (released 2026-12-06)
 
 - In lockstep with pain001 0.0.95; CI tests against that server. The
