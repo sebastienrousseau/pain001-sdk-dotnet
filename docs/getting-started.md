@@ -8,7 +8,7 @@ The SDK calls `pain001 serve`, the REST API of the Python package
 `pain001`. Install it with its `api` extra and start it on loopback:
 
 ```sh
-pip install 'pain001[api]==0.0.95'
+pip install 'pain001[api]==0.0.96'
 pain001 serve --host 127.0.0.1 --port 8000
 ```
 
@@ -20,7 +20,7 @@ the client.
 ## 2. Add the package
 
 ```sh
-dotnet add package Pain001.Sdk --version 0.0.95
+dotnet add package Pain001.Sdk --version 0.0.96
 ```
 
 To build against a clone instead, reference the project:

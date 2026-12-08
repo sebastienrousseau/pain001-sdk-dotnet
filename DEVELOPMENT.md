@@ -59,6 +59,7 @@ moves.
 | The manual, strict, with the API reference | `make docs` | `docs.yml` |
 | markdownlint, codespell, REUSE | `make docs-lint` | `docs-lint.yml` |
 | Signed-off-by on every commit | `git log --format=%B` | `dco.yml` |
+| Every pain001 family publication agrees on the suite version | `make ecosystem-check` in a pain001 checkout (network) | `suite-consistency.yml` (daily and on dispatch) |
 | CodeQL, OpenSSF Scorecard | n/a (GitHub only) | `codeql.yml`, `scorecard.yml` |
 
 `make check` runs format, build, coverage, the audit, the version check

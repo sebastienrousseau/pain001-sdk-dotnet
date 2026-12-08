@@ -48,7 +48,8 @@ the latest `0.0.x` receives fixes.
 
 | Version | Status | Supported |
 | :--- | :--- | :--- |
-| `0.0.95` | Current | Yes |
+| `0.0.96` | Current | Yes |
+| `0.0.95` | Superseded | No |
 | `0.0.94` | Superseded | No |
 | `0.0.93` | Superseded | No |
 | `0.0.92` | Superseded | No |
