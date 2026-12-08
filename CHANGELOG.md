@@ -29,6 +29,11 @@ conformance kit is unchanged: core's `conformance/` is identical between
 
 ### Changed
 
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
 - Build and test tooling: SonarAnalyzer.CSharp 10.38.0.16364
   (Dependabot #32) and xunit.runner.visualstudio 4.0.2 (Dependabot #33),
   with every `packages.lock.json` they touch. Neither ships in the
