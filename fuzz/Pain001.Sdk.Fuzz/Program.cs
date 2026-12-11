@@ -155,12 +155,16 @@ internal static class FuzzRunner
 
 internal sealed class FuzzHandler(int statusCode, byte[] payload) : HttpMessageHandler
 {
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        HttpResponseMessage response = new((HttpStatusCode)statusCode)
-        {
-            Content = new ByteArrayContent(payload),
-        };
-        return Task.FromResult(response);
+        await Task.CompletedTask.ConfigureAwait(false);
+        return CreateResponse(statusCode, payload);
     }
+
+    // Ownership transfers directly to HttpClient, which disposes the response.
+    private static HttpResponseMessage CreateResponse(int code, byte[] body) =>
+        new((HttpStatusCode)code)
+        {
+            Content = new ByteArrayContent(body),
+        };
 }
