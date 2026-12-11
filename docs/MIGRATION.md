@@ -88,7 +88,7 @@ HTTP 422 generation refusals as raw string exception bodies.
 To migrate:
 
 1. Replace the generated client package with
-   `dotnet add package Pain001.Sdk --version 0.0.97`.
+   `dotnet add package Pain001.Sdk --version 0.0.98`.
 2. Register or construct `Pain001Client` with `Pain001ClientOptions`.
 3. Replace generated methods with `HealthAsync`, `ValidateAsync`,
    `GenerateAsync`, `CheckAsync`, `FacesAsync`, `ProjectFaceAsync`, or
@@ -102,4 +102,4 @@ To migrate:
 `pain001` suite. CI runs `Microsoft.DotNet.ApiCompat` package validation
 against the previous published NuGet package (`scripts/api-compat.sh`)
 on every change. No breaking change has been made to the public API
-between `0.0.88` and `0.0.97`.
+between `0.0.88` and `0.0.98`.

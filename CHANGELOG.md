@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the first release was `0.0.88`, in lockstep with it.
 
+## [0.0.98] - 2026-12-11
+
+Release 0.0.98 in lockstep with the pain001 suite. CI runs conformance
+against the published `pain001[api]==0.0.97` server
+(`ci/server-requirements.in`).
+
+### Changed
+
+- CI's conformance server moves to `pain001[api]==0.0.97` in
+  `ci/server-requirements.in` and hash-pinned `ci/server-requirements.txt`.
+- Test and container tooling: `Microsoft.NET.Test.Sdk` moves to `18.13.0`
+  (Dependabot #35, with `tests/Pain001.Sdk.Tests/packages.lock.json`
+  re-locked), and `.devcontainer/devcontainer.json` and
+  `.clusterfuzzlite/Dockerfile` move to
+  `mcr.microsoft.com/devcontainers/dotnet:10.0-noble@sha256:ee465314bed09435fa73562cb9339128ab026e655bddec82f1680b81672907ba`
+  (Dependabot #36).
+- `README.md` and `scripts/check_docs.py` move to project-scoped
+  `cloudcdn.pro` logo and `demo-0.0.98.gif` assets (re-rendered in
+  `.github/demo.gif`), list all 14 pain001 ecosystem repositories, link
+  the live manual on `sebastienrousseau.com`, and close `## License`
+  with copyright attribution.
+
 ## [0.0.97] - 2026-12-11
 
 Release 0.0.97 in lockstep with the pain001 suite, raising repository

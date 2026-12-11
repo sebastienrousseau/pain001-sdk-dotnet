@@ -6,7 +6,7 @@
 // restores the locked packages and builds the solution once.
 {
   "name": "pain001-sdk-dotnet",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble@sha256:86b40dd4bb6d4b58e9cee1f997203ca084e8447aa5a29df50c70c7bf9f1ffcc9",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0-noble@sha256:ee465314bed09435fa73562cb9339128ab026e655bddec82f1680b81672907ba",
   "features": {
     "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
     "ghcr.io/devcontainers/features/node:1": { "version": "22" }

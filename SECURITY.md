@@ -11,7 +11,8 @@ security fixes; older `0.0.x` versions do not. The first release was
 
 | Version | Status | Receives security fixes? |
 | :--- | :--- | :--- |
-| `0.0.97` | Current | Yes |
+| `0.0.98` | Current | Yes |
+| `0.0.97` | Superseded | No |
 | `0.0.96` | Superseded | No |
 | `0.0.95` | Superseded | No |
 | `0.0.94` | Superseded | No |

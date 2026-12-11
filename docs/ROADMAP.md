@@ -8,6 +8,10 @@ client itself. It is a plan, not a promise; the
 [CHANGELOG](https://github.com/sebastienrousseau/pain001-sdk-dotnet/blob/main/CHANGELOG.md)
 records what shipped.
 
+## 0.0.98 (released 2026-12-11)
+
+- In lockstep with pain001 0.0.98; CI validates against the published pain001 0.0.97 server, test and devcontainer pins update to `Microsoft.NET.Test.Sdk` 18.13.0 and `devcontainers/dotnet:10.0-noble`, and the README upgrades to full portfolio template parity.
+
 ## 0.0.97 (released 2026-12-11)
 
 - In lockstep with pain001 0.0.97; L3 compliance gates (reproducible builds, OSV-Scanner SBOM audit, fuzz harness and corpus replay, complexity and dependency baselines, README and snippet CI, migration guide).
