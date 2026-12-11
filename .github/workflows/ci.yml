@@ -67,9 +67,76 @@ jobs:
       - name: Unit tests, 100% line and branch coverage (server tests skip without PAIN001_BASE_URL)
         run: dotnet test tests/Pain001.Sdk.Tests -c Release --no-build -p:CollectCoverage=true
 
-      - name: Pack with API compatibility (ApiCompat) against the last release
+      - name: Replay fuzz/corpus seeds through fuzz/Pain001.Sdk.Fuzz
         if: matrix.os == 'ubuntu-latest'
-        run: scripts/api-compat.sh
+        run: dotnet run -c Release --project fuzz/Pain001.Sdk.Fuzz/Pain001.Sdk.Fuzz.csproj -- --replay fuzz/corpus
+
+      - name: Verify README template, NuGet install snippet and Quick Start compilation
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          set -euo pipefail
+          python3 scripts/check_docs.py
+          python3 scripts/readme_snippets.py
+
+      - name: GNUmakefile PREFIX/DESTDIR staging contract smoke
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          set -euo pipefail
+          make DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local install
+          make DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local uninstall
+
+  semver-check:
+    name: API breakage semver-check (ApiCompat) against the last release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build and run ApiCompat semver-check
+        run: |
+          set -euo pipefail
+          dotnet build Pain001.Sdk.sln -c Release
+          scripts/api-compat.sh
+
+  reproducible:
+    name: Reproducible release package build check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build and pack twice with SOURCE_DATE_EPOCH and compare SHA-256
+        run: make reproducible
+
+  devcontainer:
+    name: Devcontainer docker build smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify devcontainer base image boots cleanly
+        run: |
+          set -euo pipefail
+          img=$(python3 -c 'import json; lines=[l for l in open(".devcontainer/devcontainer.json") if not l.lstrip().startswith("//")]; print(json.loads("".join(lines))["image"])')
+          printf 'FROM %s\nRUN dotnet --info\n' "$img" > "$RUNNER_TEMP/Dockerfile.devcontainer"
+          docker build -f "$RUNNER_TEMP/Dockerfile.devcontainer" -t pain001-sdk-dotnet-devcontainer "$RUNNER_TEMP"
+          docker run --rm pain001-sdk-dotnet-devcontainer dotnet --version
 
   audit:
     name: Vulnerable packages
@@ -107,8 +174,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: scripts/halstead.py (ceiling 30)
+      - name: Complexity and dependency baselines (10/15/30/60/500 ceilings + scripts/halstead.py)
         run: |
+          set -euo pipefail
+          python scripts/check_complexity.py
+          python scripts/check_dependencies.py
           python -m venv "$RUNNER_TEMP/lint"
           "$RUNNER_TEMP/lint/bin/pip" install --require-hashes --no-deps -r ci/lint-requirements.txt
           "$RUNNER_TEMP/lint/bin/python" scripts/halstead.py

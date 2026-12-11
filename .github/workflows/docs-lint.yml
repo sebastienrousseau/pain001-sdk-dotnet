@@ -58,3 +58,6 @@ jobs:
 
       - name: Licensing (reuse lint)
         run: '"$RUNNER_TEMP/lint/bin/reuse" lint'
+
+      - name: Offline Markdown linkcheck
+        run: python scripts/check_links.py

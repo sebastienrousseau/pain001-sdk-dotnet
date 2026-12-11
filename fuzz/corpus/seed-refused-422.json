@@ -1,0 +1,1 @@
+{"success":false,"xml":null,"message":"SENTINEL_SECRET","validation_errors":[{"field":"amount","message":"invalid","value":"-1"}],"scheme_violations":[]}

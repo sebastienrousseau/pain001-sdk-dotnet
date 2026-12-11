@@ -9,6 +9,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the first release was `0.0.88`, in lockstep with it.
 
+## [0.0.97] - 2026-12-11
+
+Release 0.0.97 in lockstep with the pain001 suite, raising repository
+compliance and verification gates to L3 against `standards` v0.0.19.
+CI runs conformance against the latest published `pain001` `0.0.96`
+server (`ci/server-requirements.in`).
+
+### Added
+
+- `.compliance.yml` declaring Tier `L3` (`criticality: standard`),
+  canonical `.github/pull_request_template.md`, `GNUmakefile` Unix
+  `PREFIX`/`DESTDIR` staging contract, `pkg/README.md`, and
+  `docs/MIGRATION.md`.
+- Zero-dependency response-decoding fuzz harness
+  (`fuzz/Pain001.Sdk.Fuzz`) and seed corpus (`fuzz/corpus/`) replayed in
+  `make check` (`make fuzz-replay`), plus `.clusterfuzzlite/` pinned by
+  SHA-256 digest and `.github/workflows/cflite-pr.yml` in `code-change`
+  mode.
+- `.github/workflows/audit.yml` running OSV-Scanner over the CycloneDX
+  SBOM on every push, pull request and weekly schedule.
+- `scripts/check_complexity.py` + `complexity-baseline.json`,
+  `scripts/check_dependencies.py` + `dependency-baseline.json`,
+  `scripts/check_docs.py`, `scripts/check_links.py` (`make linkcheck`),
+  `scripts/readme_snippets.py`, `scripts/normalise_release.py`,
+  `scripts/reproducible.sh` (`make reproducible`), and a
+  `.devcontainer/` `docker build` smoke job in CI.
+
+### Changed
+
+- `README.md` serves the demo GIF from `cloudcdn.pro`, adds the minimum
+  toolchain policy matrix, links the suite implementation plan and
+  migration guide, and states native binary, container, Repology,
+  completions and manpage non-applicability.
+- `Makefile` moves local Python tooling virtual environments under
+  `.venv` (`.venv` and `.venv/docs`) so repository scans skip them
+  cleanly.
+
 ## [0.0.96] - 2026-12-08
 
 Release 0.0.96 in lockstep with the pain001 suite. Nothing changed in

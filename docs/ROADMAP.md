@@ -8,6 +8,10 @@ client itself. It is a plan, not a promise; the
 [CHANGELOG](https://github.com/sebastienrousseau/pain001-sdk-dotnet/blob/main/CHANGELOG.md)
 records what shipped.
 
+## 0.0.97 (released 2026-12-11)
+
+- In lockstep with pain001 0.0.97; L3 compliance gates (reproducible builds, OSV-Scanner SBOM audit, fuzz harness and corpus replay, complexity and dependency baselines, README and snippet CI, migration guide).
+
 ## 0.0.96 (released 2026-12-08)
 
 - In lockstep with pain001 0.0.96; CI tests against that server. The
