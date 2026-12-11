@@ -14,8 +14,6 @@
     "github/codeql-action/analyze",
     "github/codeql-action/init",
     "github/codeql-action/upload-sarif",
-    "google/clusterfuzzlite/actions/build_fuzzers",
-    "google/clusterfuzzlite/actions/run_fuzzers",
     "ossf/scorecard-action",
     "sebastienrousseau/pain001/.github/actions/check-ecosystem"
   ],

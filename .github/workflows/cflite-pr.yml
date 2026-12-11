@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# ClusterFuzzLite pull-request fuzzing in code-change mode (AGENTS.md 6.1).
+# Pull-request response-decoding fuzzing and seed corpus replay (AGENTS.md 6.1).
 name: ClusterFuzzLite PR fuzzing
 
 on:
@@ -20,25 +20,27 @@ concurrency:
   group: cflite-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
 jobs:
   fuzzing:
     name: ClusterFuzzLite (.NET response decoding)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Build fuzzers
-        id: build
-        uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          language: c++
-          sanitizer: none
+          persist-credentials: false
 
-      - name: Run fuzzers
-        id: run
-        uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          fuzz-seconds: 60
-          mode: code-change
-          sanitizer: none
-          output-sarif: false
+          dotnet-version: 10.0.x
+
+      - name: Replay committed seed corpus
+        run: dotnet run --project fuzz/Pain001.Sdk.Fuzz -c Release -- --replay fuzz/corpus
+
+      - name: Run 60-second mutation fuzzing pass
+        run: dotnet run --project fuzz/Pain001.Sdk.Fuzz -c Release -- --mutate fuzz/corpus 60
