@@ -51,8 +51,14 @@ moves.
 | Unit tests with 100 % line and branch coverage | `make coverage` | `ci.yml` Build and unit tests |
 | Vulnerable packages | `make audit` | `ci.yml` Vulnerable packages |
 | Version references agree | `make verify-versions` | `ci.yml` Release versions agree |
-| API compatibility (ApiCompat) | `scripts/api-compat.sh` | `ci.yml` Build and unit tests (Linux) |
-| Halstead difficulty ≤ 30 | `make halstead` | `ci.yml` Complexity |
+| API compatibility (`semver-check` / ApiCompat) | `scripts/api-compat.sh` | `ci.yml` API breakage semver-check |
+| Complexity and dependency baselines (10/15/30/60/500 + lockfiles) | `make complexity deps-check halstead` | `ci.yml` Complexity |
+| README template, NuGet install snippet and Quick Start compile | `make readme-check readme-snippets` | `ci.yml` Build and unit tests (Linux) |
+| Fuzz harness and `fuzz/corpus` replay | `make fuzz-replay` | `ci.yml` Build and unit tests (Linux), `cflite-pr.yml` |
+| Reproducible `.nupkg` / `.snupkg` build | `make reproducible` | `ci.yml` Reproducible release package build check |
+| `GNUmakefile` `PREFIX`/`DESTDIR` staging | `make DESTDIR=/tmp/stage install` | `ci.yml` Build and unit tests (Linux) |
+| Devcontainer `docker build` smoke | `docker build` from `.devcontainer/` | `ci.yml` Devcontainer docker build smoke |
+| OSV-Scanner over CycloneDX SBOM | `make sbom` + `osv-scanner` | `audit.yml` Dependency audit |
 | Conformance kit and typed tests against a server | `make conformance` | `ci.yml` Conformance |
 | Every example against a server | `make examples` | `ci.yml` Conformance |
 | Benchmark smoke run | `make bench-smoke` | `ci.yml` Conformance |

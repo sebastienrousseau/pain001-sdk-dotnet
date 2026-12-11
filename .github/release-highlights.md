@@ -1,4 +1,4 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-* **In lockstep with pain001 0.0.96**: `Pain001.Sdk` 0.0.96 passes the conformance kit against `pain001 serve` 0.0.96 in CI. The kit is unchanged since 0.0.90, so no client code had to move.
-* **Suite Consistency**: a daily workflow runs the core's ecosystem check and fails when any family publication is missing or disagrees with the suite version.
-* **API checked against 0.0.95**: package validation compares the public API with 0.0.95, the newest package on NuGet, and the public API is unchanged.
+* **In lockstep with pain001 0.0.97**: `Pain001.Sdk` 0.0.97 aligns all package version carriers to 0.0.97 while validating against the latest published `pain001` 0.0.96 server in CI.
+* **L3 verification and supply-chain gates**: adds reproducible NuGet and SBOM builds (`make reproducible`), OSV-Scanner advisory audits over the solution CycloneDX SBOM, response-decoding fuzz harness and seed corpus replay, README and install-snippet verification, and committed complexity and dependency baselines.
+* **API checked against 0.0.96**: ApiCompat package validation compares the public API with the previous published NuGet release, and the public API is unchanged.

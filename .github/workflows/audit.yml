@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Dependency advisory audit. CycloneDX generates an SBOM over the full
+# solution (test, coverage and benchmark dependencies included) and
+# OSV-Scanner checks every resolved NuGet package against the OSV
+# advisory database, modelled on pain001-sdk-java/.github/workflows/audit.yml.
+name: Dependency audit
+
+on:
+  push:
+    branches: [main, "feat/*"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1" # weekly, Monday 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  osv-scanner:
+    name: OSV-Scanner over the .NET CycloneDX SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OSV_VERSION: v2.7.1
+      OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install OSV-Scanner (checksum-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+
+      - name: Restore locked packages, build SBOM and run osv-scanner
+        run: |
+          set -euo pipefail
+          dotnet restore Pain001.Sdk.sln --locked-mode
+          dotnet tool restore
+          mkdir -p artifacts/sbom
+          dotnet CycloneDX Pain001.Sdk.sln --output artifacts/sbom --filename bom.json --output-format Json
+          "$RUNNER_TEMP/osv-scanner" scan source -L artifacts/sbom/bom.json > artifacts/sbom/osv.txt 2>&1 || {
+            cat artifacts/sbom/osv.txt
+            exit 1
+          }
+          cat artifacts/sbom/osv.txt
+          grep -Eq 'found [1-9][0-9]* packages' artifacts/sbom/osv.txt || {
+            echo "audit: no packages scanned"
+            exit 1
+          }

@@ -124,6 +124,9 @@ jobs:
             --filename "Pain001.Sdk.$VERSION.cdx.json" --output-format Json \
             --set-name Pain001.Sdk --set-version "$VERSION" --set-type Library
 
+      - name: Normalise package and SBOM timestamps for reproducible releases
+        run: python3 scripts/normalise_release.py dist "$(git log -1 --format=%ct)"
+
       - name: SHA256SUMS and release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -144,7 +147,7 @@ jobs:
           retention-days: 14
 
   attest:
-    name: Attest build provenance
+    name: Attest SLSA build provenance
     needs: build
     if: needs.build.outputs.dry-run != 'true'
     runs-on: ubuntu-latest

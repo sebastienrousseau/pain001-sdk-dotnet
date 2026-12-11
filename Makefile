@@ -11,9 +11,11 @@
 SOLUTION := Pain001.Sdk.sln
 CONFIG   := Release
 
-.PHONY: check format format-fix build test coverage audit verify-versions conformance examples bench bench-smoke regression demo docs docs-lint codespell reuse halstead
+# Shell completions and manpage generation do not apply: pain001-sdk-dotnet
+# is a .NET library package (.nupkg) with no CLI executable (see GNUmakefile).
+.PHONY: check format format-fix build test coverage audit sbom verify-versions conformance examples bench bench-smoke regression demo docs docs-lint linkcheck codespell reuse halstead complexity deps-check readme-check readme-snippets fuzz-replay reproducible
 
-check: format build coverage audit verify-versions halstead
+check: format build coverage audit verify-versions complexity deps-check readme-check readme-snippets fuzz-replay halstead
 
 format:
 	dotnet format $(SOLUTION) --verify-no-changes
@@ -42,6 +44,29 @@ audit:
 # Every file that states the version agrees with the csproj.
 verify-versions:
 	scripts/verify-release-versions
+
+complexity:
+	python3 scripts/check_complexity.py
+
+deps-check:
+	python3 scripts/check_dependencies.py
+
+readme-check:
+	python3 scripts/check_docs.py
+
+readme-snippets: build
+	python3 scripts/readme_snippets.py
+
+fuzz-replay: build
+	dotnet run -c $(CONFIG) --project fuzz/Pain001.Sdk.Fuzz/Pain001.Sdk.Fuzz.csproj -- --replay fuzz/corpus
+
+reproducible:
+	scripts/reproducible.sh
+
+sbom:
+	dotnet tool restore
+	mkdir -p artifacts/sbom
+	dotnet CycloneDX $(SOLUTION) --output artifacts/sbom --filename bom.json --output-format Json
 
 conformance: build
 	@test -n "$$PAIN001_BASE_URL" || { echo "PAIN001_BASE_URL is unset: start pain001 serve first" >&2; exit 1; }
@@ -80,7 +105,7 @@ demo: build
 
 # The manual: API reference from the XML docs, then MkDocs in strict
 # mode, into site/. The tools come from docs/requirements.txt.
-DOCS_VENV ?= .venv-docs
+DOCS_VENV ?= .venv/docs
 
 $(DOCS_VENV)/.installed: docs/requirements.txt
 	python3 -m venv $(DOCS_VENV)
@@ -90,10 +115,11 @@ $(DOCS_VENV)/.installed: docs/requirements.txt
 docs: build $(DOCS_VENV)/.installed
 	CONFIG=$(CONFIG) scripts/api-docs.sh
 	$(DOCS_VENV)/bin/mkdocs build --strict
+	python3 scripts/check_docs.py --site site
 
 # Python lint tools (codespell, reuse and pygments), hash-checked from
 # ci/lint-requirements.txt, in a local virtual environment.
-LINT_VENV ?= .venv-lint
+LINT_VENV ?= .venv
 
 $(LINT_VENV)/.installed: ci/lint-requirements.txt
 	python3 -m venv $(LINT_VENV)
@@ -105,9 +131,12 @@ $(LINT_VENV)/.installed: ci/lint-requirements.txt
 halstead: $(LINT_VENV)/.installed
 	$(LINT_VENV)/bin/python scripts/halstead.py
 
-# markdownlint, codespell and REUSE, as the docs-lint workflow runs them.
-docs-lint: codespell reuse
+# markdownlint, codespell, REUSE and offline linkcheck, as docs-lint runs them.
+docs-lint: codespell reuse linkcheck
 	npx --yes markdownlint-cli2@0.23.3 "**/*.md"
+
+linkcheck:
+	python3 scripts/check_links.py
 
 codespell: $(LINT_VENV)/.installed
 	$(LINT_VENV)/bin/codespell

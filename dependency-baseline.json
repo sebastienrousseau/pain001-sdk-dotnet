@@ -1,0 +1,41 @@
+{
+  "actions": [
+    "NuGet/login",
+    "actions/attest-build-provenance",
+    "actions/checkout",
+    "actions/configure-pages",
+    "actions/deploy-pages",
+    "actions/download-artifact",
+    "actions/setup-dotnet",
+    "actions/setup-node",
+    "actions/setup-python",
+    "actions/upload-artifact",
+    "actions/upload-pages-artifact",
+    "github/codeql-action/analyze",
+    "github/codeql-action/init",
+    "github/codeql-action/upload-sarif",
+    "ossf/scorecard-action",
+    "sebastienrousseau/pain001/.github/actions/check-ecosystem"
+  ],
+  "dotnet_tools": [
+    "cyclonedx"
+  ],
+  "images": [
+    "mcr.microsoft.com/devcontainers/dotnet"
+  ],
+  "nuget_central": [
+    "BenchmarkDotNet",
+    "FsCheck",
+    "FsCheck.Xunit",
+    "Microsoft.NET.Test.Sdk",
+    "SonarAnalyzer.CSharp",
+    "coverlet.msbuild",
+    "xunit",
+    "xunit.runner.visualstudio"
+  ],
+  "nuget_locked_max": 40,
+  "nuget_runtime": [],
+  "python_docs_max": 32,
+  "python_lint_max": 12,
+  "python_server_max": 35
+}

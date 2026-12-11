@@ -20,7 +20,7 @@ the client.
 ## 2. Add the package
 
 ```sh
-dotnet add package Pain001.Sdk --version 0.0.96
+dotnet add package Pain001.Sdk --version 0.0.97
 ```
 
 To build against a clone instead, reference the project:

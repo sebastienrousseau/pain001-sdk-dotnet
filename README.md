@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-sdk-dotnet/main/.github/demo.gif" alt="The Basic example using the .NET SDK against pain001 serve on loopback: health check, validation of the conformance kit's synthetic CSV, and generation of an XSD-valid pain.001.001.09 file" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-dotnet/v1/images/demo-0.0.97.gif" alt="The Basic example using the .NET SDK against pain001 serve on loopback: health check, validation of the conformance kit's synthetic CSV, and generation of an XSD-valid pain.001.001.09 file" width="100%" />
 </p>
 
 ---
@@ -62,15 +62,28 @@
 ### As a .NET library
 
 ```xml
-<PackageReference Include="Pain001.Sdk" Version="0.0.96" />
+<PackageReference Include="Pain001.Sdk" Version="0.0.97" />
 ```
 
-Or `dotnet add package Pain001.Sdk --version 0.0.96`. To build against
+Or `dotnet add package Pain001.Sdk --version 0.0.97`. To build against
 a clone instead, reference the project:
 
 ```xml
 <ProjectReference Include="path/to/pain001-sdk-dotnet/src/Pain001.Sdk/Pain001.Sdk.csproj" />
 ```
+
+Each release is built from a signed tag (`git tag -s`), ships `.nupkg`,
+`.snupkg`, a CycloneDX SBOM and `SHA256SUMS` on GitHub Releases, and
+carries a SLSA build provenance attestation
+([`docs/packaging.md`](docs/packaging.md)). Packagers staging from
+source can use `GNUmakefile` (`make DESTDIR=/tmp/stage PREFIX=/usr/local install`).
+
+Distribution and native binary applicability: `Pain001.Sdk` is a
+platform-independent .NET assembly package (`.nupkg`) published to
+NuGet with no command-line executable. Native `musl` or static binaries,
+container images, Repology OS package tracking, shell completions and
+manpage generation do not apply
+([`docs/packaging.md`](docs/packaging.md)).
 
 The SDK calls a running pain001 server, the Python package `pain001`
 with its `api` extra:
@@ -86,11 +99,17 @@ pain001 serve --host 127.0.0.1 --port 8000
 
 - .NET 10 (`net10.0`), the supported LTS release (to November 2028).
   .NET 8 and .NET 9 reached end of support on 10 November 2026 and are
-  not targeted ([policy](docs/POLICIES.md)).
+  not targeted ([minimum toolchain policy](docs/POLICIES.md)).
 - No other package: the library depends on the base class library only.
 - A pain001 server reachable over HTTP. CI tests against pain001 0.0.96,
   the latest released core.
 - CI builds and tests on Linux, Windows and macOS.
+
+| Component | Minimum toolchain | Tested in CI | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| .NET runtime and SDK | .NET 10.0 (`net10.0`) | .NET 10.0.x on Linux, Windows and macOS | Targets active Microsoft LTS releases; raised with changelog notice ([`docs/POLICIES.md`](docs/POLICIES.md)) |
+| Runtime dependencies | None (BCL `HttpClient` and `System.Text.Json`) | Locked in `packages.lock.json` (`--locked-mode`) | Zero third-party runtime packages ([ADR 0002](docs/adr/0002-no-third-party-runtime-dependencies.md)) |
+| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.96` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
 
 ---
 
@@ -301,15 +320,17 @@ make docs-lint      # markdownlint, codespell, REUSE
 
 The build treats warnings as errors with the `latest-recommended` .NET
 analysers; CA1502 and SonarAnalyzer hold every method to cyclomatic
-complexity 10, cognitive complexity 15 and 60 lines, and
-`scripts/halstead.py` to Halstead difficulty 30. Unit tests run under
-coverlet and fail below 100 % line and branch coverage; FsCheck
-properties drive every method with arbitrary server answers. There are
-no fuzz targets: the client parses only JSON, through
-`System.Text.Json`, and the properties cover its decoding. CI runs
-format, build and tests on Linux, Windows and macOS, the
-vulnerable-package audit, the conformance kit, every example and a
-benchmark smoke run against a hash-pinned `pain001 serve`.
+complexity 10, cognitive complexity 15 and 60 lines (500 per file), and
+`scripts/check_complexity.py` (`scripts/halstead.py`, guarded by
+`complexity-baseline.json`) holds Halstead difficulty to 30. Unit tests
+run under coverlet and fail below 100 % line and branch coverage;
+FsCheck properties and the zero-dependency `fuzz/` response-decoding
+harness (`fuzz/Pain001.Sdk.Fuzz`, replaying `fuzz/corpus/` in `make
+check` and fuzzing under ClusterFuzzLite on pull requests) drive every
+method with arbitrary server answers. CI runs format, build and tests on
+Linux, Windows and macOS, the vulnerable-package and OSV-Scanner SBOM
+audits, reproducible package checks, the conformance kit, every example
+and a benchmark smoke run against a hash-pinned `pain001 serve`.
 [DEVELOPMENT.md](DEVELOPMENT.md) maps every gate to its local command.
 
 ---
@@ -339,6 +360,10 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [Developer docs](DEVELOPMENT.md): toolchain, every CI gate, test
   layout, release model.
 - [Ecosystem map](docs/COMPARISON.md): the suite's SDKs side by side.
+- [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md):
+  the shared suite plan and scorecard.
+- [Migration guide](docs/MIGRATION.md): moving from raw `HttpClient` or
+  generated OpenAPI clients.
 - [`conformance/README.md`](conformance/README.md): the conformance kit
   and its case format.
 
