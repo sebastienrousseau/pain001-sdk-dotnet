@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-sdk-dotnet logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-sdk-dotnet/v1/logos/pain001-sdk-dotnet.svg" alt="pain001-sdk-dotnet logo" width="128" />
 </p>
 
 <h1 align="center">pain001-sdk-dotnet</h1>
@@ -13,14 +13,14 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-sdk-dotnet/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-sdk-dotnet/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://www.nuget.org/packages/Pain001.Sdk"><img src="https://img.shields.io/nuget/v/Pain001.Sdk?style=for-the-badge&color=fc8d62&logo=nuget" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.github.io/pain001-sdk-dotnet/api/"><img src="https://img.shields.io/badge/docs-API%20reference-blue?style=for-the-badge&labelColor=555555&logo=dotnet" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-sdk-dotnet/api/"><img src="https://img.shields.io/badge/docs-API%20reference-blue?style=for-the-badge&labelColor=555555&logo=dotnet" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-sdk-dotnet"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-sdk-dotnet?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-sdk-dotnet/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/.NET-10-93450a.svg?style=for-the-badge&logo=dotnet" alt=".NET 10 or later" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-sdk-dotnet/v1/images/demo-0.0.97.gif" alt="The Basic example using the .NET SDK against pain001 serve on loopback: health check, validation of the conformance kit's synthetic CSV, and generation of an XSD-valid pain.001.001.09 file" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-dotnet/v1/images/demo-0.0.98.gif" alt="The Basic example using the .NET SDK against pain001 serve on loopback: health check, validation of the conformance kit's synthetic CSV, and generation of an XSD-valid pain.001.001.09 file" width="100%" />
 </p>
 
 ---
@@ -62,10 +62,10 @@
 ### As a .NET library
 
 ```xml
-<PackageReference Include="Pain001.Sdk" Version="0.0.97" />
+<PackageReference Include="Pain001.Sdk" Version="0.0.98" />
 ```
 
-Or `dotnet add package Pain001.Sdk --version 0.0.97`. To build against
+Or `dotnet add package Pain001.Sdk --version 0.0.98`. To build against
 a clone instead, reference the project:
 
 ```xml
@@ -89,7 +89,7 @@ The SDK calls a running pain001 server, the Python package `pain001`
 with its `api` extra:
 
 ```sh
-pip install 'pain001[api]==0.0.96'
+pip install 'pain001[api]==0.0.97'
 pain001 serve --host 127.0.0.1 --port 8000
 ```
 
@@ -101,7 +101,7 @@ pain001 serve --host 127.0.0.1 --port 8000
   .NET 8 and .NET 9 reached end of support on 10 November 2026 and are
   not targeted ([minimum toolchain policy](docs/POLICIES.md)).
 - No other package: the library depends on the base class library only.
-- A pain001 server reachable over HTTP. CI tests against pain001 0.0.96,
+- A pain001 server reachable over HTTP. CI tests against pain001 0.0.97,
   the latest released core.
 - CI builds and tests on Linux, Windows and macOS.
 
@@ -109,7 +109,7 @@ pain001 serve --host 127.0.0.1 --port 8000
 | :--- | :--- | :--- | :--- |
 | .NET runtime and SDK | .NET 10.0 (`net10.0`) | .NET 10.0.x on Linux, Windows and macOS | Targets active Microsoft LTS releases; raised with changelog notice ([`docs/POLICIES.md`](docs/POLICIES.md)) |
 | Runtime dependencies | None (BCL `HttpClient` and `System.Text.Json`) | Locked in `packages.lock.json` (`--locked-mode`) | Zero third-party runtime packages ([ADR 0002](docs/adr/0002-no-third-party-runtime-dependencies.md)) |
-| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.96` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
+| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.97` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
 
 ---
 
@@ -152,10 +152,20 @@ proves each client against a running server.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [pain001](https://github.com/sebastienrousseau/pain001) | The engine: generates and validates pain.001 and pain.008, and serves the REST API | Run `pain001 serve` for this SDK to call |
-| pain001-sdk-dotnet | This repository: the .NET client | Call the API from C#, F# or any .NET language |
-| [pain001-sdk-go](https://github.com/sebastienrousseau/pain001-sdk-go), [-java](https://github.com/sebastienrousseau/pain001-sdk-java), [-rust](https://github.com/sebastienrousseau/pain001-sdk-rust), [-cpp](https://github.com/sebastienrousseau/pain001-sdk-cpp) | The same client surface in Go, Java, Rust and C++ | Call the API from those languages |
-| `conformance/` | The shared conformance kit, vendored from core | Prove this client against the server it describes |
+| [`pain001`](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | Payment-file pipelines |
+| [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel loader plugin | Read .xlsx and .xlsm payment inputs |
+| [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
+| [`pain001-sdk-java`](https://github.com/sebastienrousseau/pain001-sdk-java) | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
+| [`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
+| **[`pain001-sdk-dotnet`](https://github.com/sebastienrousseau/pain001-sdk-dotnet)** | **.NET client for the REST API, tested with the conformance kit** | **Call the REST API from .NET applications** |
+| [`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp) | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
 
 ---
 
@@ -352,9 +362,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- [User manual](https://sebastienrousseau.github.io/pain001-sdk-dotnet/),
+- [User manual](https://sebastienrousseau.com/pain001-sdk-dotnet/),
   built from [`docs/`](docs/index.md).
-- [API reference](https://sebastienrousseau.github.io/pain001-sdk-dotnet/api/),
+- [API reference](https://sebastienrousseau.com/pain001-sdk-dotnet/api/),
   generated from the XML documentation comments, which also ship in the
   package for IDE tooltips.
 - [Developer docs](DEVELOPMENT.md): toolchain, every CI gate, test
@@ -390,3 +400,5 @@ Dual-licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT),
 at your option. See [LICENSE](LICENSE). Every file carries its licence
 in machine-readable form ([REUSE](https://reuse.software/), checked in
 CI).
+
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
